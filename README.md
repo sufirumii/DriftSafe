@@ -4,11 +4,6 @@
 
 # DriftSafe
 
-[![CI](https://github.com/sufirumii/DriftSafe/actions/workflows/ci.yml/badge.svg)](https://github.com/sufirumii/DriftSafe/actions/workflows/ci.yml)
-[![CodeQL](https://github.com/sufirumii/DriftSafe/actions/workflows/codeql.yml/badge.svg)](https://github.com/sufirumii/DriftSafe/actions/workflows/codeql.yml)
-[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)](https://www.python.org/downloads/)
-[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
-
 DriftSafe audits finished Claude Code sessions and reports one of three
 verdicts — `safe`, `unsafe` or `unknown` — with the reasons, the deciding
 signal, and what could not be read or checked. It runs locally, redacts
