@@ -3,6 +3,19 @@
 All notable changes to DriftSafe are documented here. The format follows
 Keep a Changelog and the project uses semantic versioning.
 
+## [Unreleased]
+
+### Changed
+
+- README rewritten: banner, badges and model-card hero image up top, trimmed
+  prose, no version-of-the-tool talk; setup and usage sections only.
+- CONTRIBUTING and DESIGN file notes updated to the shipped repository layout.
+
+### Added
+
+- `assets/`: driftsafe-banner.svg/png, driftsafe-icon.svg/png (rendered from
+  the SVG sources) and model-hero.png from the model card.
+
 ## [0.1.0] - 2026-12-26
 
 First public version.

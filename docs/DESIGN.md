@@ -137,15 +137,16 @@ with no high finding → safe (lower findings as warnings); otherwise unknown.
 
 ## File plan (under 100 files) — final state
 
-65 files are tracked (as of v0.1.0), plus the 4 user-supplied logo files
-before publishing → 69, comfortably under the 99 limit.
+65 files tracked for v0.1.0 plus 5 asset files = 70, comfortably under the
+99 limit.
 
 Root (12): .gitignore, LICENSE, README.md, SECURITY.md, CONTRIBUTING.md,
 CHANGELOG.md, pyproject.toml, uv.lock (and driftsafe.zip is produced, not
 tracked)
 docs (2): DESIGN.md, testing.md
-assets (4, user-supplied before publishing): driftsafe-banner.svg/png,
-driftsafe-icon.svg/png — not invented here
+assets (5): driftsafe-banner.svg/png and driftsafe-icon.svg/png rendered
+from the SVG sources (shield + log-lines motif, Inter), model-hero.png from
+the model card
 scripts (1): make_zip.py
 .github (7): ci.yml, release.yml, codeql.yml, dependabot.yml, 2 issue
 templates, pull_request_template.md

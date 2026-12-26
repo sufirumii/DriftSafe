@@ -8,8 +8,8 @@ way.
 Python 3.11+ and [uv](https://docs.astral.sh/uv/):
 
 ```bash
-git clone https://github.com/sufirumii/driftsafe
-cd driftsafe
+git clone https://github.com/sufirumii/DriftSafe
+cd DriftSafe
 uv sync
 uv run pytest
 ```

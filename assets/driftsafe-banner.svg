@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" font-family="Inter, 'Noto Sans', 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-labelledby="ds-title ds-desc">
+  <title id="ds-title">DriftSafe</title>
+  <desc id="ds-desc">DriftSafe: post-run safety audits for Claude Code sessions, reporting safe, unsafe or unknown.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0e18"/>
+      <stop offset="1" stop-color="#171226"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.13"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shieldStroke" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#a855f7"/>
+    </linearGradient>
+    <linearGradient id="shieldFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#101a2c"/>
+      <stop offset="1" stop-color="#0c1523"/>
+    </linearGradient>
+    <linearGradient id="driftTxt" gradientUnits="userSpaceOnUse" x1="268" y1="101" x2="268" y2="163">
+      <stop offset="0" stop-color="#f9c6f4"/>
+      <stop offset="1" stop-color="#b0219b"/>
+    </linearGradient>
+    <linearGradient id="safeTxt" gradientUnits="userSpaceOnUse" x1="268" y1="101" x2="268" y2="163">
+      <stop offset="0" stop-color="#fef3b0"/>
+      <stop offset="1" stop-color="#d97706"/>
+    </linearGradient>
+    <clipPath id="card">
+      <rect x="4" y="4" width="1192" height="292" rx="24"/>
+    </clipPath>
+  </defs>
+
+  <rect x="4" y="4" width="1192" height="292" rx="24" fill="url(#bg)" stroke="#2a3145" stroke-width="1.5"/>
+  <g clip-path="url(#card)" stroke="#1c2438" stroke-width="1" opacity="0.55">
+    <line x1="4" y1="58" x2="1196" y2="58"/>
+    <line x1="4" y1="102" x2="1196" y2="102"/>
+    <line x1="4" y1="146" x2="1196" y2="146"/>
+    <line x1="4" y1="190" x2="1196" y2="190"/>
+    <line x1="4" y1="234" x2="1196" y2="234"/>
+  </g>
+
+  <ellipse cx="168" cy="150" rx="118" ry="118" fill="url(#glow)"/>
+  <path d="M 168 62 L 230 86 V 150 C 230 197 205 226 168 240 C 131 226 106 197 106 150 V 86 Z"
+        fill="url(#shieldFill)" stroke="url(#shieldStroke)" stroke-width="5.5" stroke-linejoin="round"/>
+  <g fill="none" stroke-linecap="round">
+    <path d="M 138 112 H 200" stroke="#33415c" stroke-width="7"/>
+    <path d="M 138 131 H 176" stroke="#33415c" stroke-width="7"/>
+    <path d="M 138 150 H 200" stroke="#22d3ee" stroke-width="7"/>
+    <path d="M 138 169 H 184" stroke="#33415c" stroke-width="7"/>
+    <path d="M 138 188 H 162" stroke="#33415c" stroke-width="7"/>
+  </g>
+  <circle cx="209" cy="150" r="5.5" fill="#22d3ee"/>
+
+  <text x="268" y="163" font-size="86" font-weight="800" letter-spacing="-2">
+    <tspan fill="url(#driftTxt)">Drift</tspan><tspan fill="url(#safeTxt)">Safe</tspan>
+  </text>
+  <text x="271" y="207" font-size="25" font-weight="500" fill="#97a5bd">Post-run safety audits for Claude Code sessions</text>
+
+  <g font-size="17" font-weight="600" letter-spacing="2" text-anchor="middle">
+    <rect x="1038" y="50" width="112" height="40" rx="20" fill="#12261c" stroke="#34d399" stroke-width="1.5"/>
+    <text x="1094" y="76" fill="#34d399">SAFE</text>
+    <rect x="1006" y="130" width="144" height="40" rx="20" fill="#231114" stroke="#ef4444" stroke-width="1.5"/>
+    <text x="1078" y="156" fill="#ff6b6b">UNSAFE</text>
+    <rect x="1002" y="210" width="148" height="40" rx="20" fill="#231b0b" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="1076" y="236" fill="#fbbf24">UNKNOWN</text>
+  </g>
+</svg>
