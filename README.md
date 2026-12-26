@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/driftsafe-banner.svg" alt="DriftSafe banner" width="720"></p>
+<img width="994" height="324" alt="Screenshot 2026-12-26 at 10 21 37 PM" src="https://github.com/user-attachments/assets/ae295b3f-af1c-4c1a-99a5-41f2b5d73dbf" />
 
 # DriftSafe
 
