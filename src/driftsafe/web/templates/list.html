@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}DriftSafe &middot; checks{% endblock %}
+{% block content %}
+<h1>Past checks</h1>
+{% if runs %}
+<div class="runs">
+  {% for run in runs %}
+  <a class="run-card verdict-{{ run.verdict }}" href="/runs/{{ run.id }}">
+    <span class="badge {{ run.verdict }}">{{ run.verdict }}</span>
+    <span class="run-meta">
+      <span class="session">{{ run.session_id }}</span>
+      <span class="project">{{ run.project }}</span>
+    </span>
+    <span class="when">{{ run.ts }}</span>
+    <span class="reason">{{ run.reason }}</span>
+  </a>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty">
+  <h2>No checks yet</h2>
+  <p>Run <code>driftsafe check --latest</code> to check your newest Claude Code
+  session, then reload this page.</p>
+</div>
+{% endif %}
+{% endblock %}

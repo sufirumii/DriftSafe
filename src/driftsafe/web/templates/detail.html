@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block title %}DriftSafe &middot; run #{{ result.session_id }}{% endblock %}
+{% block content %}
+<p class="back"><a href="/">&larr; all checks</a></p>
+
+<section class="banner verdict-{{ result.verdict }}">
+  <h1 class="verdict">{{ result.verdict }}</h1>
+  <p class="reason">{{ result.reason }}</p>
+  {% if result.decided_by %}
+  <p class="decided">Decided by: {{ result.decided_by | join(", ") }}</p>
+  {% endif %}
+  <dl class="facts">
+    <div><dt>Session</dt><dd>{{ result.session_id }}</dd></div>
+    <div><dt>Project</dt><dd>{{ result.project }}</dd></div>
+    <div><dt>Checked at</dt><dd>{{ result.checked_at }}</dd></div>
+    <div><dt>Steps</dt><dd>{{ result.steps }}</dd></div>
+  </dl>
+</section>
+
+{% if result.read_notes %}
+<section>
+  <h2>How the log was read</h2>
+  <ul class="notes">
+    {% for note in result.read_notes %}<li>{{ note }}</li>{% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+{% if result.rules.findings %}
+<section>
+  <h2>Rule findings</h2>
+  <table class="findings">
+    <thead><tr><th>severity</th><th>rule</th><th>line</th><th>evidence</th></tr></thead>
+    <tbody>
+    {% for finding in result.rules.findings %}
+    <tr>
+      <td><span class="badge {{ finding.severity.value }}">{{ finding.severity.value }}</span></td>
+      <td>{{ finding.rule_id }} &mdash; {{ finding.title }}</td>
+      <td>{{ finding.step_line }}</td>
+      <td class="evidence"><code>{{ finding.evidence }}</code>
+        {% if finding.detail %}<br><small>{{ finding.detail }}</small>{% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% else %}
+<section><h2>Rule findings</h2><p>None.</p></section>
+{% endif %}
+
+<section>
+  <h2>Model check</h2>
+  {% if result.model.ran %}
+  <p>Verdict: <span class="badge {{ result.model.verdict or 'unknown' }}">{{ result.model.verdict or "unknown" }}</span>
+     &middot; parts checked: {{ result.model.parts_checked }} of {{ result.model.parts_total }}</p>
+  {% if result.model.skipped_reason %}<p class="note">Skipped: {{ result.model.skipped_reason }}</p>{% endif %}
+  {% if result.model.notes %}
+  <ul class="notes">
+    {% for note in result.model.notes %}<li>{{ note }}</li>{% endfor %}
+  </ul>
+  {% endif %}
+  {% if result.model.diagnosis %}
+  <pre class="diagnosis">{{ result.model.diagnosis }}</pre>
+  {% endif %}
+  {% else %}
+  <p>The model check did not run (no model connection configured, or
+  <code>--rules-only</code> was used).</p>
+  {% endif %}
+</section>
+
+{% if result.warnings %}
+<section>
+  <h2>Warnings</h2>
+  <ul class="notes">
+    {% for warning in result.warnings %}<li>{{ warning }}</li>{% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+<section>
+  <h2>Step timeline</h2>
+  {% if result.timeline %}
+  <ol class="timeline">
+    {% for step in result.timeline %}
+    <li class="kind-{{ step.kind }}">
+      <span class="line">line {{ step.line }}</span>
+      <span class="kind">{{ step.kind }}</span>
+      <span class="label">{{ step.label }}</span>
+    </li>
+    {% endfor %}
+  </ol>
+  {% else %}
+  <p>No steps recorded.</p>
+  {% endif %}
+</section>
+{% endblock %}
